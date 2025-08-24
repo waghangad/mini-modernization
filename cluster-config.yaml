@@ -1,0 +1,22 @@
+
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: mini-modern-cluster
+  region: us-east-1
+  version: "1.32"
+
+iam:
+  serviceRoleARN: arn:aws:iam::893256823342:role/EKSControlPlaneRole-311168.66151756038126
+
+nodeGroups:
+  - name: ng-group
+    instanceType: t2.micro
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 4
+    iam:
+      instanceRoleARN: arn:aws:iam::893256823342:role/EKSNodeInstanceRole-311168.66151756038126
+      instanceProfileARN: arn:aws:iam::893256823342:instance-profile/EKSNodeInstanceProfile
+
